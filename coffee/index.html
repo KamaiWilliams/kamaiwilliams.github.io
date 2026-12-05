@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>America Runs on Coffee</title>
+
+<script>
+    (function(d) {
+      var config = {
+        kitId: 'wku7lnl',
+        scriptTimeout: 3000,
+        async: true
+      },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+    })(document);
+  </script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- HOME -->
+<header class="hero" id="home">
+    <div class="hero-text">
+      <div class="hero-top">
+        <img class="hero-logo" src="images/coffee-logo.svg" alt="" onerror="this.remove()">
+        <h1>America<br>RUNS<br>on Coffee</h1>
+      </div>
+      <p class="lede" id="lede">Loading the Great American Coffee Taste Test…</p>
+    </div>
+  
+    <img class="hero-art" src="images/pouring-milk.svg" alt="Illustration of a man pouring coffee" onerror="this.remove()">
+  
+    <nav aria-label="Sections">
+      <a href="#demographics">Demographics</a>
+      <a href="#where">Where</a>
+      <a href="#cups">How much</a>
+      <a href="#how">How</a>
+      <a href="#order">Your order</a>
+    </nav>
+  </header>
+
+<main id="main">
+  <p id="status" role="status" aria-live="polite" class="note"></p>
+
+  <!-- DEMOGRAPHICS GROUP: one sticky header for the three pages below.
+       It stays pinned until this wrapper ends, i.e. when "How much coffee" starts. -->
+  <div class="demo-group">
+    <header class="band sticky-band">
+      <div class="corner" aria-hidden="true"></div>
+      <img class="logo" src="img/logo.svg" alt="" onerror="this.remove()">
+      <h2 id="demo-h">Demographics <span class="sub" id="demoSub">who took the survey?</span></h2>
+    </header>
+
+    <!-- race and ethnicity -->
+    <section class="page" id="demographics" data-sub="who took the survey?" aria-labelledby="race-h">
+      <div class="content split">
+        <div class="note-card">
+          <h3 id="race-h">Race and ethnicity demographics</h3>
+          <p id="raceText"></p>
+          <ul class="legend faces" id="raceLegend"></ul>
+        </div>
+        <div class="sheet">
+          <div class="faces-grid" id="waffle" role="img" aria-label="Pictogram of 100 faces. Each face is one percent of people who answered the race and ethnicity question."></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- gender -->
+    <section class="page" id="gender" data-sub="who took the survey?" aria-labelledby="gender-h">
+      <div class="content split">
+        <div class="note-card">
+          <h3 id="gender-h">Gender demographics</h3>
+          <p id="genderText"></p>
+          <dl class="rows big-rows" id="genderRows"></dl>
+        </div>
+        <div class="sheet">
+          <div class="figs" id="figs" role="img" aria-label="Pictogram of ten figures. Each figure is ten percent of people who answered the gender question."></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- where -->
+    <section class="page" id="where" data-sub="where do people drink their coffee?" aria-label="Where people drink their coffee">
+      <div class="content where-grid">
+        <figure class="spot big" data-place="At home">
+          <img src="images/home.svg" alt="Black and white illustration of a living room" onerror="this.remove()">
+          <figcaption><span class="num">0%</span> drink their coffee at home</figcaption>
+        </figure>
+        <figure class="spot" data-place="At the office">
+          <img src="images/office.svg" alt="Black and white illustration of an office" onerror="this.remove()">
+          <figcaption><span class="num">0%</span> at the office</figcaption>
+        </figure>
+        <figure class="spot" data-place="At a cafe">
+          <img src="images/cafe.svg" alt="Black and white illustration of a cafe table and chairs" onerror="this.remove()">
+          <figcaption><span class="num">0%</span> at a cafe</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- HOW MUCH -->
+  <section id="cups" aria-labelledby="cups-h">
+    <div class="card">
+      <h2 id="cups-h">How much coffee people drink</h2>
+      <p class="measure" id="cupsText"></p>
+      <div class="chart-box"><canvas id="cupsChart" role="img" aria-label="Bar chart of cups of coffee people drink per day"></canvas></div>
+    </div>
+  </section>
+
+  <!-- HOW DO PEOPLE LIKE THEIR COFFEE -->
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How do people like their coffee</h2>
+    <div class="tabs" role="tablist" aria-label="Coffee preference categories" id="tabs"></div>
+    <div class="book" role="tabpanel" id="panel" aria-live="polite">
+      <div class="page left"><h3 id="pgTitle"></h3><p id="pgText"></p></div>
+      <div class="page"><div class="chart-box"><canvas id="howChart" role="img" aria-label="Chart for the selected category"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE -->
+  <section id="order" aria-labelledby="order-h">
+    <h2 id="order-h">How popular is your coffee order?</h2>
+    <div class="card order">
+      <form id="builder" aria-label="Build your coffee order" onsubmit="return false"></form>
+      <aside class="receipt flat" aria-live="polite" aria-label="Your order and how popular it is">
+        <p class="mono">Your order</p>
+        <hr>
+        <dl class="rows" id="summary"></dl>
+        <hr>
+        <p class="big" id="pct">–</p>
+        <p id="pctText">of people order this</p>
+        <p class="note" id="avg"></p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer><p>Data: Great American Coffee Taste Test (James Hoffmann and Cometeer). Design: your name here.</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

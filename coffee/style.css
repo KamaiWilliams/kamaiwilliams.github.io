@@ -1,0 +1,110 @@
+/* design.css: loads AFTER style.css and overrides it to match the InDesign sketches.
+   Your own style.css stays untouched. */
+
+   :root{
+    /* put your Adobe Fonts family name first, exactly as Adobe gives it */
+    --sans:'YOUR-ADOBE-FONT-NAME','Helvetica Neue',Helvetica,Arial,sans-serif;
+  
+    --mint:#fff; --tan:#fff; --orange:#fff; --lav:#e0b0f5; --violet:#5b4be0;
+    --shade:#fff; --paper:#fff; --ink:#111; --bean:#1a1a1a; --shadow:#b8b8bb;
+    --band-h:72px;
+    color-scheme:light;   /* the sketches are light, so dark mode is switched off */
+  }
+  
+  body{background:var(--mint);font-family:var(--sans);color:var(--ink)}
+  h1,h2,h3,.lede,.note-card,.sheet,.spot{font-family:var(--sans)}
+  h2,h3{letter-spacing:-.01em}
+  
+  /* ---------- layout: full-width bands, centered content ---------- */
+  main{max-width:none;padding:0;gap:0}
+  main > section:not(.page){width:100%;max-width:1000px;margin:auto;padding:72px 20px}
+  .page{position:relative;width:100%;padding-bottom:clamp(24px,4vw,48px)}
+  .content{max-width:1100px;margin:auto;padding:clamp(12px,2.5vw,32px) clamp(20px,5vw,56px) 0}
+  
+  /* ---------- HERO ---------- */
+.hero{
+    position:relative;max-width:none;margin:0;overflow:hidden;
+    min-height:100vh;
+    min-height:90svh;            /* fills the whole screen, so the Demographics bar stays below it */
+    padding:clamp(24px,5vw,64px);
+    justify-content:flex-start;gap:clamp(16px,3vw,32px);
+    background:#fff;
+  }
+  .hero-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(16px,3vw,32px);max-width:min(62%,760px)}
+  .hero-top{display:flex;align-items:flex-start;gap:clamp(16px,3vw,40px)}
+  .hero-logo{width:clamp(56px,9vw,110px);height:auto;flex:none}   /* your current logo size, unchanged */
+  .hero h1{margin:0;text-align:left;font-size:clamp(1.25rem,3.25vw,2.5rem);font-weight:800;line-height:.92;letter-spacing:-.04em}
+  .hero .lede{margin:0;text-align:left;max-width:24ch;font-size:clamp(1.1rem,2.2vw,1.6rem);font-weight:600}
+  .hero-art{position:absolute;right:clamp(8px,4vw,64px);top:40%;transform:translateY(-45%);width:min(46vw,640px);height:auto;z-index:1}
+  .hero nav{position:relative;z-index:1;margin-top:auto}
+  
+  /* ---------- PAGE BAND + ORANGE CORNER ---------- */
+  .corner{position:absolute;top:0;right:0;z-index:2;pointer-events:none;
+    width:min(36vw,480px);height:min(26vw,360px);background:var(--orange);
+    clip-path:polygon(0 0,100% 0,100% 100%,0 var(--band-h))}
+  .band{position:relative;z-index:1;display:flex;align-items:center;gap:20px;min-height:var(--band-h);
+    padding:12px clamp(20px,5vw,56px);background:var(--tan); border-bottom:2px solid var(--ink)}
+  .band .logo{width:clamp(36px,5vw,52px);height:auto;flex:none}
+  .band h2{margin:0;font-size:clamp(1.3rem,3.2vw,2.2rem);font-weight:800;line-height:1.1}
+  .band .sub{display:inline-block;margin-left:.4em;font-size:.5em;font-weight:300;letter-spacing:0}
+  .corner{display:none}
+  
+  /* ---------- SPLIT: note card + sheet ---------- */
+  .split{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,48px);align-items:center}
+  .note-card{flex:1 1 260px;max-width:360px;background:var(--paper);padding:clamp(18px,3vw,32px); border:2px solid var(--ink)}
+  .note-card h3{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:800}
+  .note-card p{font-size:.85rem}
+  .sheet{flex:2 1 420px;background:var(--paper);box-shadow:14px 14px 0 var(--shade);padding:clamp(14px,3vw,34px)}
+  
+  /* race pictogram: 10 rows, fills column by column so each group is one block */
+  .faces-grid{display:grid;grid-template-rows:repeat(10,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:0}
+  .faces-grid .cell{display:grid;place-items:center;aspect-ratio:1/1;transform-origin:center}
+  .face{display:block;width:60%;height:auto}
+  .icon.spacer{display:inline-block;height:1px}
+.legend.faces small{display:block;margin-top:1px;font-size:.8rem;opacity:.75;max-width:30ch} .legend.faces{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:20px;font: size 8.5rem;}
+  .legend.faces li{display:flex;align-items:center;gap:14px}
+  .icon{width:34px;height:auto;flex:none}
+  .placeholder{display:inline-block;aspect-ratio:1;border:2px solid var(--ink);border-radius:50%;background:var(--paper)}
+  .face.placeholder{width:46%}
+  .icon.placeholder{width:34px}
+  
+  /* gender: big numbers in the note card */
+  .big-rows{gap:14px;margin-top:20px}
+  .note-card .rows .r{display:flex;flex-direction:column;justify-content:flex-start;gap:0}
+  .note-card .rows dt{font-size:1.1rem}
+  .note-card .rows dd{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;line-height:1}
+  .sheet .figs{display:flex;flex-direction:column;gap:clamp(8px,2vw,18px);max-width:none;margin:0}
+  .head-row{display:flex;gap:clamp(6px,1.4vw,14px)}
+  .head{display:block;width:clamp(32px,6.5vw,74px);height:auto}
+  
+  /* ---------- WHERE: threshold image panels ---------- */
+  .where-grid{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:repeat(2,minmax(160px,1fr));gap:clamp(16px,3vw,36px);align-items:stretch}
+  .spot{position:relative;margin:0;min-height:180px;overflow:hidden;background:var(--paper);border:2px solid var(--ink)}
+  .spot.big{grid-row:1 / span 2;min-height:360px}
+  .spot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .spot figcaption{position:relative;z-index:1;padding:10px 14px 28px;font-size:clamp(1rem,2.2vw,1.5rem);font-weight:700;
+    background:linear-gradient(var(--paper) 55%,transparent)}
+  .spot .num{font-size:1.9em;font-weight:800;line-height:1}
+  
+  /* ---------- other sections keep working with the new palette ---------- */
+  .card{background:var(--paper)}
+  .receipt.flat{background:transparent}
+  .tabs button[aria-selected="true"],.opts button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .tabs button,.opts button{font-family:var(--sans)}
+  .mono{font-family:var(--sans);font-weight:700}
+  
+  @media (max-width:720px){
+    :root{--band-h:84px}
+    .where-grid{grid-template-columns:1fr;grid-template-rows:none}
+    .spot.big{grid-row:auto;min-height:260px}
+    .band .sub{display:block;margin-left:0}
+    .hero h1{grid-template-areas:"america america" "runs on"}
+    .hero .runs{writing-mode:horizontal-tb;transform:none;font-size:clamp(1.4rem,8vw,2.4rem);align-self:end}
+  }
+  
+  /* ---------- STICKY DEMOGRAPHICS HEADER ---------- */
+  html{scroll-padding-top:var(--band-h)}              /* nav links don't land under the band */
+  .demo-group{position:relative;width:100%} 
+  .band.sticky-band{position:sticky;top:0;z-index:20}  /* sticks until .demo-group ends */
+  .sticky-band .corner{height:calc(var(--band-h) + clamp(28px,6vw,80px));width:min(30vw,380px)}
+  .demo-group .page{scroll-margin-top:var(--band-h)}

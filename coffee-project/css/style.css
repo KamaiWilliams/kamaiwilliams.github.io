@@ -254,3 +254,135 @@ select {
 
 }
 
+
+#cups-chart {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+#cups-chart svg {
+    display: block;
+    overflow: visible;
+}
+
+#cups-chart .bar {
+    fill: #a85b3c;
+}
+
+#cups-chart .bar-label {
+    font-size: 12px;
+    fill: #29251f;
+}
+
+#cups-chart .domain,
+#cups-chart .tick line {
+    stroke: #b8afa1;
+}
+
+#cups-chart .tick text {
+    font-family: "acumin-variable", sans-serif;
+    font-size: 12px;
+}
+
+#age-chart {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+#age-chart svg {
+    display: block;
+    overflow: visible;
+}
+
+#age-chart .domain,
+#age-chart .tick line {
+    stroke: #b8afa1;
+}
+
+#age-chart .tick text {
+    font-family: "acumin-variable", sans-serif;
+    font-size: 11px;
+}
+
+#favorite-chart {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+#favorite-chart svg {
+    display: block;
+    overflow: visible;
+}
+
+#favorite-chart .favorite-bar {
+    fill: #a85b3c;
+}
+
+#favorite-chart .favorite-label {
+    font-size: 12px;
+    fill: #29251f;
+}
+
+#favorite-chart .domain,
+#favorite-chart .tick line {
+    stroke: #b8afa1;
+}
+
+#favorite-chart .tick text {
+    font-family: "acumin-variable", sans-serif;
+    font-size: 12px;
+}
+
+#spending-chart {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+#spending-chart svg {
+    display: block;
+    overflow: visible;
+}
+
+#spending-chart .spending-bar {
+    fill: #a85b3c;
+}
+
+#spending-chart .spending-label {
+    font-size: 12px;
+    fill: #29251f;
+}
+
+#spending-chart .domain,
+#spending-chart .tick line {
+    stroke: #b8afa1;
+}
+
+#spending-chart .tick text {
+    font-family: "acumin-variable", sans-serif;
+    font-size: 12px;
+}
+
+#price-chart {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+#price-chart svg {
+    display: block;
+    overflow: visible;
+}
+
+#price-chart .domain,
+#price-chart .tick line {
+    stroke: #b8afa1;
+}
+
+#price-chart .tick text {
+    font-family: "acumin-variable", sans-serif;
+    font-size: 12px;
+}

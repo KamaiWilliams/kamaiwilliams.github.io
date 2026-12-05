@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
 
     <title>America Runs on Coffee</title>
 
@@ -59,62 +60,41 @@
                 </p>
             </div>
     
-        </section>
+            <section id="cups-section">
+                <h2>How much coffee do people drink?</h2>
+                <div id="cups-chart"></div>
+            </section>
 
+            <section id="age-section">
+                <h2>Does age influence how much coffee we drink?</h2>
+                <p>Explore daily coffee consumption across different age groups.</p>
+                <div id="age-chart"></div>
+            </section>
 
-      
-        <section id="map" class="section">
+            <section id="favorite-section">
+                <h2>What's America's favorite coffee?</h2>
+                <p>From pourover to lattes, what are people choosing?</p>
+                <div id="favorite-chart"></div>
+            </section>
 
-            <div class="section-heading">
-            
-                <h2> coffee stats in different states</h2>
+            <section id="spending-section">
+                <h2>How much does our coffee habit cost?</h2>
+                <p>How much are people spending on coffee every month?</p>
+                <div id="spending-chart"></div>
+            </section>
 
-                <p>
-                    Explore differences in economic conditions
-                    across the us
-                </p>
-            </div>
+            <section id="price-section">
+                <h2>What are we willing to pay for coffee?</h2>
+                <p>Compare the most people have ever paid for a coffee with what they would be willing to spend.</p>
+                <div id="price-chart"></div>
+            </section>
+ </main>
 
-            <div class="map-controls">
-
-                <label for="metric-select">
-                    Explore a statistic:
-                </label>
-
-                <select id="metric-select">
-                    <option value="povertyRate">Poverty rate</option>
-                    <option value="medianIncome">Median household income</option>
-                    <option value="foodInsecurity">Food insecurity</option>
-                    <option value="unemployment">Unemployment</option>
-                </select>
-
-            </div>
-
-            <div class="map-layout">
-
-                <div id="us-map"
-                     role="region"
-                     aria-label="Interactive map of socioeconomic statistics by US state">
-                </div>
-
-                <aside id="state-info" aria-live="polite">
-                    <h3>Explore a state</h3>
-                    <p>Select a state on the map to see its statistics.</p>
-                </aside>
-
-            </div>
-
-            <p class="data-source">
-                Source: U.S. Census Bureau, USDA, and BLS.
-            </p>
-
-        </section>
-
-
-        
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/chart.js"></script>
     <script src="js/app.js"></script>
+    
 
 </body>
 </html>

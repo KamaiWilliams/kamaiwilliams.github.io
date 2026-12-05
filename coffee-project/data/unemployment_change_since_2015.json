@@ -1,0 +1,314 @@
+[
+  {
+    "state_code": "AK",
+    "state": "Alaska",
+    "unemployment_rate_change_since_2015": -1.6,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "AL",
+    "state": "Alabama",
+    "unemployment_rate_change_since_2015": -3.2,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "AR",
+    "state": "Arkansas",
+    "unemployment_rate_change_since_2015": -0.9,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "AZ",
+    "state": "Arizona",
+    "unemployment_rate_change_since_2015": -1.8,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "CA",
+    "state": "California",
+    "unemployment_rate_change_since_2015": -0.7,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "CO",
+    "state": "Colorado",
+    "unemployment_rate_change_since_2015": 0.3,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "CT",
+    "state": "Connecticut",
+    "unemployment_rate_change_since_2015": -1.6,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "DC",
+    "state": "District of Columbia",
+    "unemployment_rate_change_since_2015": -0.6,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "DE",
+    "state": "Delaware",
+    "unemployment_rate_change_since_2015": 0.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "FL",
+    "state": "Florida",
+    "unemployment_rate_change_since_2015": -1.6,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "GA",
+    "state": "Georgia",
+    "unemployment_rate_change_since_2015": -2.7,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "HI",
+    "state": "Hawaii",
+    "unemployment_rate_change_since_2015": -1.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "IA",
+    "state": "Iowa",
+    "unemployment_rate_change_since_2015": -0.2,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "ID",
+    "state": "Idaho",
+    "unemployment_rate_change_since_2015": -0.2,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "IL",
+    "state": "Illinois",
+    "unemployment_rate_change_since_2015": -1.4,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "IN",
+    "state": "Indiana",
+    "unemployment_rate_change_since_2015": -1.1,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "KS",
+    "state": "Kansas",
+    "unemployment_rate_change_since_2015": -0.4,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "KY",
+    "state": "Kentucky",
+    "unemployment_rate_change_since_2015": -0.7,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "LA",
+    "state": "Louisiana",
+    "unemployment_rate_change_since_2015": -2.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "MA",
+    "state": "Massachusetts",
+    "unemployment_rate_change_since_2015": -0.3,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "MD",
+    "state": "Maryland",
+    "unemployment_rate_change_since_2015": -1.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "ME",
+    "state": "Maine",
+    "unemployment_rate_change_since_2015": -1.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "MI",
+    "state": "Michigan",
+    "unemployment_rate_change_since_2015": -0.2,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "MN",
+    "state": "Minnesota",
+    "unemployment_rate_change_since_2015": 0.1,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "MO",
+    "state": "Missouri",
+    "unemployment_rate_change_since_2015": -1.1,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "MS",
+    "state": "Mississippi",
+    "unemployment_rate_change_since_2015": -2.7,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "MT",
+    "state": "Montana",
+    "unemployment_rate_change_since_2015": -1.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "NC",
+    "state": "North Carolina",
+    "unemployment_rate_change_since_2015": -1.9,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "ND",
+    "state": "North Dakota",
+    "unemployment_rate_change_since_2015": -0.2,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "NE",
+    "state": "Nebraska",
+    "unemployment_rate_change_since_2015": 0.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "NH",
+    "state": "New Hampshire",
+    "unemployment_rate_change_since_2015": -0.2,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "NJ",
+    "state": "New Jersey",
+    "unemployment_rate_change_since_2015": -0.5,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "NM",
+    "state": "New Mexico",
+    "unemployment_rate_change_since_2015": -2.4,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "NV",
+    "state": "Nevada",
+    "unemployment_rate_change_since_2015": -1.6,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "NY",
+    "state": "New York",
+    "unemployment_rate_change_since_2015": -0.9,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "OH",
+    "state": "Ohio",
+    "unemployment_rate_change_since_2015": -0.4,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "OK",
+    "state": "Oklahoma",
+    "unemployment_rate_change_since_2015": -0.9,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "OR",
+    "state": "Oregon",
+    "unemployment_rate_change_since_2015": -0.3,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "PA",
+    "state": "Pennsylvania",
+    "unemployment_rate_change_since_2015": -1.1,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "PR",
+    "state": "PR",
+    "unemployment_rate_change_since_2015": -6.4,
+    "source_note": null
+  },
+  {
+    "state_code": "RI",
+    "state": "Rhode Island",
+    "unemployment_rate_change_since_2015": -1.5,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "SC",
+    "state": "South Carolina",
+    "unemployment_rate_change_since_2015": -1.4,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "SD",
+    "state": "South Dakota",
+    "unemployment_rate_change_since_2015": -0.9,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "TN",
+    "state": "Tennessee",
+    "unemployment_rate_change_since_2015": -2.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "TX",
+    "state": "Texas",
+    "unemployment_rate_change_since_2015": -0.3,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "UT",
+    "state": "Utah",
+    "unemployment_rate_change_since_2015": 0.1,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "VA",
+    "state": "Virginia",
+    "unemployment_rate_change_since_2015": -1.0,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "VT",
+    "state": "Vermont",
+    "unemployment_rate_change_since_2015": -0.8,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "WA",
+    "state": "Washington",
+    "unemployment_rate_change_since_2015": -0.8,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "WI",
+    "state": "Wisconsin",
+    "unemployment_rate_change_since_2015": -1.2,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "WV",
+    "state": "West Virginia",
+    "unemployment_rate_change_since_2015": -2.3,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  },
+  {
+    "state_code": "WY",
+    "state": "Wyoming",
+    "unemployment_rate_change_since_2015": -0.8,
+    "source_note": "Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown."
+  }
+]

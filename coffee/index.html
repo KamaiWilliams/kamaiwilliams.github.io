@@ -50,7 +50,7 @@
   <div class="demo-group">
     <header class="band sticky-band">
       <div class="corner" aria-hidden="true"></div>
-      <img class="logo" src="img/logo.svg" alt="" onerror="this.remove()">
+      <img class="logo" src="images/" alt="" onerror="this.remove()">
       <h2 id="demo-h">Demographics <span class="sub" id="demoSub">who took the survey?</span></h2>
     </header>
 
@@ -102,38 +102,66 @@
   </div>
 
   <!-- HOW MUCH -->
-  <section id="cups" aria-labelledby="cups-h">
-    <div class="card">
-      <h2 id="cups-h">How much coffee people drink</h2>
-      <p class="measure" id="cupsText"></p>
-      <div class="chart-box"><canvas id="cupsChart" role="img" aria-label="Bar chart of cups of coffee people drink per day"></canvas></div>
+  <section class="cups-page" id="cups" aria-labelledby="cups-h">
+    <header class="band">
+      <img class="logo" src="images/logo.svg" alt="" onerror="this.remove()">
+      <h2 id="cups-h">How much coffee do people drink?</h2>
+    </header>
+    <div class="content cups-layout">
+      <div class="cups-intro">
+        <p id="cupsText"></p>
+        <img class="chair" src="images/chairs.svg" alt="Illustration of a cafe table and two chairs" onerror="this.remove()">
+      </div>
+      <img class="trash" src="images/trash.svg" alt="Illustration of an overflowing trash can" onerror="this.remove()">
+      <ol class="cup-chart" id="cupChart" aria-label="Percent of people by cups of coffee per day"></ol>
     </div>
   </section>
 
   <!-- HOW DO PEOPLE LIKE THEIR COFFEE -->
-  <section id="how" aria-labelledby="how-h">
-    <h2 id="how-h">How do people like their coffee</h2>
-    <div class="tabs" role="tablist" aria-label="Coffee preference categories" id="tabs"></div>
-    <div class="book" role="tabpanel" id="panel" aria-live="polite">
-      <div class="page left"><h3 id="pgTitle"></h3><p id="pgText"></p></div>
-      <div class="page"><div class="chart-box"><canvas id="howChart" role="img" aria-label="Chart for the selected category"></canvas></div></div>
+  <section class="how-page" id="how" aria-labelledby="how-h">
+    <header class="band">
+      <img class="logo" src="images/logo.svg" alt="" onerror="this.remove()">
+      <h2 id="how-h">How do people like their coffee?</h2>
+    </header>
+    <div class="content">
+      <div class="tabs" role="tablist" aria-label="Coffee preference categories" id="tabs"></div>
+      <div class="how-panel" role="tabpanel" id="panel">
+        <div class="how-left">
+          <h3 id="pgTitle"></h3>
+          <p id="pgText"></p>
+          <ul class="options" id="options" aria-label="Options. Scroll to see more."></ul>
+        </div>
+        <div class="diagram">
+          <img src="images/coffee-diagram.svg" alt="" onerror="this.remove()">
+          <svg class="bubbles" id="bubbles" viewBox="0 0 100 100" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"></svg>
+        </div>
+        <p class="sr-only" id="bubbleNote" aria-live="polite"></p>
+      </div>
     </div>
   </section>
-
+  
   <!-- INTERACTIVE -->
-  <section id="order" aria-labelledby="order-h">
-    <h2 id="order-h">How popular is your coffee order?</h2>
-    <div class="card order">
-      <form id="builder" aria-label="Build your coffee order" onsubmit="return false"></form>
-      <aside class="receipt flat" aria-live="polite" aria-label="Your order and how popular it is">
-        <p class="mono">Your order</p>
-        <hr>
-        <dl class="rows" id="summary"></dl>
-        <hr>
-        <p class="big" id="pct">–</p>
-        <p id="pctText">of people order this</p>
-        <p class="note" id="avg"></p>
-      </aside>
+  <section class="order-page" id="order" aria-labelledby="order-h">
+    <header class="band">
+      <img class="logo" src="images/coffee-logo.svg" alt="" onerror="this.remove()">
+      <h2 id="order-h">How popular is your order?</h2>
+    </header>
+    <div class="content">
+      <div class="order-stage">
+        <img class="order-art" src="images/pouring-coffee.svg" alt="Illustration of a man pouring coffee" onerror="this.remove()">
+        <aside class="receipt-card" aria-live="polite" aria-label="Your order and how popular it is">
+          <img class="receipt-bg" src="images/receipt.svg" alt="" onerror="this.remove()">
+          <div class="receipt-text">
+            <p class="rc-title">Your Order</p>
+            <dl id="summary"></dl>
+            <p class="big" id="pct">–</p>
+            <p id="pctText">of people order this</p>
+            <ul class="rc-detail" id="breakdown"></ul>
+            <p class="rc-exact" id="exact"></p>
+          </div>
+        </aside>
+      </div>
+      <form class="picker" id="builder" aria-label="Build your coffee order" onsubmit="return false"></form>
     </div>
   </section>
 </main>

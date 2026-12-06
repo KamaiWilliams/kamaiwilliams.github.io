@@ -201,28 +201,57 @@ function renderWhere(rows) {
 }
 
 function renderCups(rows) {
-  const order = ['Less than 1', '1', '2', '3', '4', 'More than 4'];
-  const labels = ['Under 1', '1', '2', '3', '4', '4+'];
-  const answered = rows.filter((r) => r.cups);
-  const vals = order.map((k) => +((answered.filter((r) => r.cups === k).length / answered.length) * 100).toFixed(1));
-  document.getElementById('cupsText').textContent = `${fmt(answered.length)} people told us how many cups they drink in a typical day.`;
-  const canvas = document.getElementById('cupsChart');
-  canvas.setAttribute('aria-label', 'Bar chart of cups per day: ' + labels.map((l, i) => `${l} cups ${vals[i]}%`).join(', '));
-  new Chart(canvas, {
-    type: 'bar',
-    data: { labels, datasets: [{ data: vals, backgroundColor: css('--clay'), borderRadius: 8 }] },
-    options: {
-      maintainAspectRatio: false, animation: false,   // static chart: no animation
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.parsed.y}% of respondents` } } },
-      scales: {
-        x: { title: { display: true, text: 'Cups per day', color: css('--ink') }, ticks: { color: css('--ink') }, grid: { display: false } },
-        y: { beginAtZero: true, ticks: { color: css('--ink'), callback: (v) => v + '%' }, grid: { color: 'rgba(128,128,128,.25)' } },
-      },
-    },
-  });
+    const cols = [
+      ['Less than 1', 'Less than a cup', 'images/less-than-1-cup.svg'],
+      ['1', '1 cup', 'images/1-cup.svg'],
+      ['2', '2 cups', 'images/2-cup.svg'],
+      ['3', '3 cups', 'images/3-cup.svg'],
+      ['4+', '4+ cups', 'images/4-or-more-cup.svg'],
+    ];
+    const answered = rows.filter((r) => r.cups);
+    const count = (k) => answered.filter((r) => (k === '4+' ? r.cups === '4' || r.cups === 'More than 4' : r.cups === k)).length;
+    const counts = cols.map(([k]) => count(k));
+    const max = Math.max(...counts);
+    document.getElementById('cupsText').textContent = `${fmt(answered.length)} people told us how many cups they drink in a typical day.`;
+    document.getElementById('cupChart').innerHTML = cols.map(([, label, src], i) => `
+      <li class="cup-col" style="--h:${counts[i] / max}">
+        <span class="cup-pct">${pctStr(counts[i], answered.length)}</span>
+        <span class="cup-bar" aria-hidden="true"></span>
+        <img class="cup-img" src="${src}" alt="" onerror="this.remove()">
+        <span class="cup-label">${label}</span>
+      </li>`).join('');
+  }
+
+/* ============ 6. HOW DO PEOPLE LIKE THEIR COFFEE ============ */
+const slug = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ICON_NAMES = { 'Strength:Medium': 'medium-strength' };   // two pages have a "Medium", so this one gets its own file
+const BUBBLE_CLUSTER = { x: 70, y: 52 };                        // where the bubbles sit on the diagram (0 to 100)
+const BUBBLES_PER_PERCENT = 7;                                  // 24.1% = 24 bubbles
+
+// small seeded random generator, so a cluster looks the same every time
+function mulberry32(a) {
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
-/* ============ 6. NOTEBOOK MENU ============ */
+function drawBubbles(label, pct) {
+  const svg = document.getElementById('bubbles');
+  const n = Math.max(1, Math.round(pct * BUBBLES_PER_PERCENT));
+  const rand = mulberry32([...label].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
+  const spread = 6 + Math.sqrt(n) * 1.3;
+  const placed = [];
+  for (let i = 0; i < n; i++) {
+    let r = 0.35 + rand() ** 2 * 1.4;
+    for (let tries = 0; tries < 60; tries++) {
+      const x = BUBBLE_CLUSTER.x + (rand() + rand() + rand() - 1.5) * spread;
+      const y = BUBBLE_CLUSTER.y + (rand() + rand() + rand() - 1.5) * spread;
+      if (placed.every((p) => Math.hypot(p.x - x, p.y - y) > p.r + r + 0.25)) { placed.push({ x, y, r }); break; }
+      if (tries % 15 === 14) r *= 0.8;
+    }
+  }
+  svg.innerHTML = placed.map((p) => `<circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${p.r.toFixed(2)}"/>`).join('');
+  if (hasGsap && !reduced) gsap.from('#bubbles circle', { scale: 0, transformOrigin: '50% 50%', duration: 0.4, stagger: { amount: 0.6 }, ease: 'back.out(2)' });
+}
+
 function renderNotebook(rows) {
   const share = (list, order) => { const t = tally(list); const n = list.length; return (order ? order.map((k) => [k, (t.find((x) => x[0] === k) || [k, 0])[1]]) : t).map(([k, c]) => [k, +((c / n) * 100).toFixed(1)]); };
   const hasMilk = rows.filter((r) => r.adds.some((a) => MILKS.includes(a)));
@@ -241,28 +270,62 @@ function renderNotebook(rows) {
     ['Sugar or sweetener', +((hasAdds.filter((r) => r.adds.includes('Sugar')).length / hasAdds.length) * 100).toFixed(1)],
     ['Flavor syrup', +((hasAdds.filter((r) => r.adds.includes('Flavor syrup')).length / hasAdds.length) * 100).toFixed(1)],
   ];
+  // most popular first, so the biggest item starts at the top of the list
+  Object.values(pages).forEach((p) => p.data.sort((a, b) => b[1] - a[1]));
 
   const tabs = document.getElementById('tabs');
-  const panel = document.getElementById('panel');
-  let chart;
+  const list = document.getElementById('options');
+  let items = [], active = -1, current = '', lock = 0;
+
+  const setActive = (i, scroll) => {
+    if (i === active || !items[i]) return;
+    active = i;
+    items.forEach((li, j) => li.classList.toggle('is-active', j === i));
+    const [label, pct] = pages[current].data[i];
+    drawBubbles(label, pct);
+    document.getElementById('bubbleNote').textContent = `${label}: ${pct}% of respondents`;
+    if (scroll) {
+      lock = performance.now() + 700;   // ignore scroll events while gliding to the item
+      list.scrollTo({ top: items[i].offsetTop, behavior: reduced ? 'auto' : 'smooth' });
+    }
+  };
+
   const show = (key) => {
     const p = pages[key];
+    current = key; active = -1;
     document.getElementById('pgTitle').textContent = p.t;
     document.getElementById('pgText').textContent = p.d;
     tabs.querySelectorAll('button').forEach((b) => { const on = b.dataset.k === key; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
-    panel.setAttribute('aria-labelledby', 'tab-' + key);
-    document.getElementById('howChart').setAttribute('aria-label', `Bar chart of ${p.t.toLowerCase()}: ` + p.data.map(([k, v]) => `${k} ${v}%`).join(', '));
-    if (chart) chart.destroy();
-    chart = new Chart(document.getElementById('howChart'), {
-      type: 'bar',
-      data: { labels: p.data.map((d) => d[0]), datasets: [{ data: p.data.map((d) => d[1]), backgroundColor: css('--clay'), borderRadius: 8 }] },
-      options: {
-        indexAxis: 'y', maintainAspectRatio: false, animation: reduced ? false : { duration: 600 },
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.parsed.x}%` } } },
-        scales: { x: { beginAtZero: true, ticks: { color: css('--ink'), callback: (v) => v + '%' }, grid: { color: 'rgba(128,128,128,.25)' } }, y: { ticks: { color: css('--ink') }, grid: { display: false } } },
-      },
+    document.getElementById('panel').setAttribute('aria-labelledby', 'tab-' + key);
+    list.innerHTML = '';
+    p.data.forEach(([label, pct], i) => {
+      const li = document.createElement('li');
+      li.className = 'opt';
+      li.innerHTML = `<button type="button"><img class="opt-icon" src="images/${ICON_NAMES[key + ':' + label] || slug(label)}.svg" alt="" onerror="this.remove()"><span class="opt-text"><span class="opt-pct">${pct}%</span><span class="opt-label">${label}</span></span></button>`;
+      const btn = li.querySelector('button');
+      btn.addEventListener('click', () => setActive(i, true));
+      btn.addEventListener('focus', () => setActive(i, true));
+      list.appendChild(li);
     });
+    items = [...list.children];
+    list.scrollTop = 0;
+    setActive(0, false);
+    if (hasGsap && !reduced) gsap.from(items, { y: 16, opacity: 0, stagger: 0.05, duration: 0.4 });
   };
+
+  // whichever option is lined up at the top of the list becomes the big one
+  let ticking = false;
+  list.addEventListener('scroll', () => {
+    if (ticking || performance.now() < lock) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      let best = 0, bestD = Infinity;
+      items.forEach((li, j) => { const d = Math.abs(li.offsetTop - list.scrollTop); if (d < bestD) { bestD = d; best = j; } });
+      setActive(best, false);
+    });
+  });
+
   Object.keys(pages).forEach((k) => {
     const b = document.createElement('button');
     b.type = 'button'; b.role = 'tab'; b.id = 'tab-' + k; b.dataset.k = k; b.textContent = k;
@@ -274,50 +337,107 @@ function renderNotebook(rows) {
     });
     tabs.appendChild(b);
   });
-  show('Roast');
+  show('Style');
+
 }
 
 /* ============ 7. INTERACTIVE ORDER ============ */
+const MIN_MATCH = 2;   // 2 = "shares at least 2 of your 3 choices". Set to 3 to require all three.
+const KIND_TEXT = { black: 'drink it black', milk: 'add milk or creamer', sweet: 'sweeten it', 'milk+sweet': 'add milk and sweetener' };
+
+// "kind" of additions: black, milk/creamer, sweet (sugar or syrup), or a mix
+function kindsOf(adds) {
+  const k = new Set();
+  adds.forEach((a) => k.add(a === 'Nothing' ? 'black' : a === 'Sugar' || a === 'Flavor syrup' ? 'sweet' : 'milk'));
+  return [...k].sort().join('+');
+}
+
+// how many people match this order, in a few different ways
+function orderStats(complete, mine) {
+  const s = { like: 0, drink: 0, style: 0, kind: 0, exact: 0 };
+  complete.forEach((r) => {
+    const d = r.drink === mine.drink, st = r.style === mine.style, k = r.kinds === mine.kinds;
+    s.drink += d; s.style += st; s.kind += k;
+    if (d + st + k >= MIN_MATCH) s.like++;
+    if (d && st && r.key === mine.key) s.exact++;
+  });
+  return s;
+}
+
 function renderOrder(rows) {
-  const complete = rows.filter((r) => r.drink && r.style && r.adds.length).map((r) => ({ ...r, style: normStyle(r.style) }));
-  const DRINKS = ['Pourover', 'Latte', 'Regular drip coffee', 'Cappuccino', 'Espresso', 'Cortado', 'Americano', 'Iced coffee', 'Mocha', 'Cold brew'];
-  const STYLES = ['Fruity', 'Chocolatey', 'Full bodied', 'Bright', 'Nutty', 'Sweet', 'Caramelized', 'Juicy', 'Bold', 'Floral'];
-  const ADDS = ['Nothing', 'Whole milk', 'Oat milk', 'Half & half', 'Almond milk', 'Skim milk', 'Soy milk', 'Creamer', 'Flavored creamer', 'Sugar', 'Flavor syrup'];
-  const key = (d, s, a) => `${d}|${s}|${[...a].sort().join('+')}`;
-  const combos = tally(complete.map((r) => key(r.drink, r.style, r.adds)));
-  const comboCount = new Map(combos);
-  const state = { drink: 'Latte', style: 'Chocolatey', adds: new Set(['Whole milk']) };
+  const complete = rows.filter((r) => r.drink && r.style && r.adds.length)
+    .map((r) => ({ drink: r.drink, style: normStyle(r.style), key: [...r.adds].sort().join('+'), kinds: kindsOf(r.adds) }));
+  const N = complete.length;
+  const PARTS = [
+    ['drink', 'Drink', ['Pourover', 'Latte', 'Regular drip coffee', 'Cappuccino', 'Espresso', 'Cortado', 'Americano', 'Iced coffee', 'Mocha', 'Cold brew']],
+    ['style', 'Style', ['Fruity', 'Chocolatey', 'Full bodied', 'Bright', 'Nutty', 'Sweet', 'Caramelized', 'Juicy', 'Bold', 'Floral']],
+    ['adds', 'Additions', ['Nothing', 'Whole milk', 'Oat milk', 'Half & half', 'Almond milk', 'Skim milk', 'Soy milk', 'Creamer', 'Flavored creamer', 'Sugar', 'Flavor syrup']],
+  ];
+  const state = { drink: 'Pourover', style: 'Fruity', adds: new Set(['Nothing']) };
+  let open = 'style';
+  const pct1 = (n) => ((n / N) * 100).toFixed(1) + '%';
 
   const form = document.getElementById('builder');
-  const group = (legend, name, opts, multi) => `<fieldset><legend>${legend}</legend><div class="opts">${opts.map((o) => `<button type="button" data-g="${name}" data-o="${o}" aria-pressed="false">${o}</button>`).join('')}</div></fieldset>`;
-  form.innerHTML = group('Drink', 'drink', DRINKS) + group('Style', 'style', STYLES) + group('Additions (choose any)', 'adds', ADDS);
+  form.innerHTML = PARTS.map(([key, title, opts]) => `
+    <div class="pick-col" data-part="${key}">
+      <h3><button type="button" class="pick-head" aria-controls="pick-${key}">${title}</button></h3>
+      <div class="pick-body" id="pick-${key}">
+        <div class="pick-opts">${opts.map((o) => `<button type="button" data-g="${key}" data-o="${o}" aria-pressed="false"><img class="pick-icon" src="images/${slug(o)}.svg" alt="" onerror="this.remove()"><span>${o}</span></button>`).join('')}</div>
+        <p class="pick-current"></p>
+      </div>
+    </div>`).join('');
 
   const sync = () => {
-    form.querySelectorAll('button').forEach((b) => {
+    form.querySelectorAll('.pick-col').forEach((col) => {
+      const key = col.dataset.part, isOpen = key === open;
+      col.classList.toggle('is-open', isOpen);
+      col.querySelector('.pick-head').setAttribute('aria-expanded', isOpen);
+      col.querySelector('.pick-current').textContent = key === 'adds' ? [...state.adds].join(', ') : state[key];
+    });
+    form.querySelectorAll('.pick-opts button').forEach((b) => {
       const on = b.dataset.g === 'adds' ? state.adds.has(b.dataset.o) : state[b.dataset.g] === b.dataset.o;
       b.setAttribute('aria-pressed', on);
     });
+
     const adds = [...state.adds];
-    const n = comboCount.get(key(state.drink, state.style, adds)) || 0;
-    const top = combos[0];
-    const [td, ts, ta] = top[0].split('|');
+    const mine = { drink: state.drink, style: state.style, key: [...adds].sort().join('+'), kinds: kindsOf(adds) };
+    const s = orderStats(complete, mine);
+
+    // the receipt
     document.getElementById('summary').innerHTML =
-      `<div class="r"><dt>Drink</dt><dd>${state.drink}</dd></div><div class="r"><dt>Style</dt><dd>${state.style}</dd></div>` +
-      adds.map((a) => `<div class="r"><dt>+ ${a}</dt><dd></dd></div>`).join('');
-    document.getElementById('pct').textContent = pctStr(n, complete.length);
-    document.getElementById('pctText').textContent = n ? `of people order this (${fmt(n)} of ${fmt(complete.length)})` : `of people order this exact combination (0 of ${fmt(complete.length)})`;
-    document.getElementById('avg').textContent = `The most popular order: ${td.toLowerCase()}, ${ts.toLowerCase()}, ${ta.replace(/\+/g, ' + ').toLowerCase()} (${pctStr(top[1], complete.length)}).`;
+      `<div><dt>Drink</dt><dd>${state.drink}</dd></div><div><dt>Style</dt><dd>${state.style}</dd></div>` +
+      `<div><dt class="sr-only">Additions</dt><dd>${adds.map((a) => '+ ' + a).join('<br>')}</dd></div>`;
+    document.getElementById('pct').textContent = pct1(s.like);
+    document.getElementById('pctText').textContent = `of people share ${MIN_MATCH === 3 ? 'all 3' : 'at least ' + MIN_MATCH} of your 3 choices (${fmt(s.like)} of ${fmt(N)})`;
+    document.getElementById('breakdown').innerHTML =
+      `<li>${pct1(s.drink)} also pick ${state.drink.toLowerCase()}</li>` +
+      `<li>${pct1(s.style)} also pick ${state.style.toLowerCase()}</li>` +
+      `<li>${pct1(s.kind)} ${KIND_TEXT[mine.kinds]}</li>`;
+    document.getElementById('exact').textContent = `Exactly this order: ${pct1(s.exact)} (${fmt(s.exact)} of ${fmt(N)})`;
   };
+
   form.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
+    const head = e.target.closest('.pick-head');
+    if (head) { open = head.closest('.pick-col').dataset.part; sync(); return; }
+    const b = e.target.closest('.pick-opts button');
+    if (!b) return;
     const { g, o } = b.dataset;
     if (g === 'adds') {
       if (o === 'Nothing') state.adds = new Set(['Nothing']);
       else { state.adds.delete('Nothing'); state.adds.has(o) ? state.adds.delete(o) : state.adds.add(o); if (!state.adds.size) state.adds.add('Nothing'); }
     } else state[g] = o;
     sync();
-    if (hasGsap && !reduced) gsap.fromTo('#pct', { scale: 0.85 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' });
+    if (hasGsap && !reduced) gsap.fromTo('#pct', { scale: 0.85 }, { scale: 1, duration: 0.35, transformOrigin: 'left center', ease: 'back.out(3)' });
   });
+    // mouse wheel scrolls the options sideways (hands back to the page at either end)
+    form.addEventListener('wheel', (e) => {
+        const box = e.target.closest('.pick-opts');
+        if (!box || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+        const max = box.scrollWidth - box.clientWidth;
+        if ((e.deltaY < 0 && box.scrollLeft <= 0) || (e.deltaY > 0 && box.scrollLeft >= max - 1)) return;
+        e.preventDefault();
+        box.scrollLeft += e.deltaY;
+      }, { passive: false });
   sync();
 }
 
@@ -328,6 +448,7 @@ function animate() {
   if (typeof ScrollTrigger === 'undefined') return;
   gsap.from('.faces-grid .cell', { scale: 0.6, opacity: 0, duration: 0.3, stagger: { amount: 1.2, from: 'start' }, ease: 'back.out(2)', scrollTrigger: { trigger: '#waffle', start: 'top 85%' } });
   gsap.from('.fig', { y: 30, opacity: 0, stagger: 0.07, duration: 0.5, scrollTrigger: { trigger: '#figs', start: 'top 85%' } });
+  gsap.from('.cup-bar', { scaleY: 0, transformOrigin: 'bottom', stagger: 0.1, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: '#cupChart', start: 'top 85%' } });
 }
 
 main();

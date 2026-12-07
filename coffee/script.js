@@ -46,6 +46,8 @@ function toHundred(counts) {
   return out;
 }
 const normStyle = (s) => (s === 'Caramalized' ? 'Caramelized' : s === 'Full Bodied' ? 'Full bodied' : s);
+// survey drink names -> the names we show (one rule used by the notebook and the order picker)
+const drinkName = (d) => (d === 'Regular drip coffee' ? 'Drip coffee' : d.replace(/ \(.*\)$/, ''));
 const roastGroup = (r) => ({ Nordic: 'Light', Blonde: 'Light', Italian: 'Dark', French: 'Dark' }[r] || r);
 const MILKS = ['Whole milk', 'Oat milk', 'Half & half', 'Almond milk', 'Skim milk', 'Soy milk', 'Creamer', 'Flavored creamer'];
 
@@ -224,7 +226,12 @@ function renderCups(rows) {
 
 /* ============ 6. HOW DO PEOPLE LIKE THEIR COFFEE ============ */
 const slug = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const ICON_NAMES = { 'Strength:Medium': 'medium-strength' };   // two pages have a "Medium", so this one gets its own file
+const ICON_NAMES = {
+    'Strength:Medium': 'medium',
+    'Roast:Light': 'light-roast',
+    'Roast:Medium': 'medium-roast',
+    'Roast:Dark': 'dark-roast',
+  }; // two pages have a "Medium", so this one gets its own file
 const BUBBLE_CLUSTER = { x: 70, y: 52 };                        // where the bubbles sit on the diagram (0 to 100)
 const BUBBLES_PER_PERCENT = 7;                                  // 24.1% = 24 bubbles
 
@@ -257,6 +264,7 @@ function renderNotebook(rows) {
   const hasMilk = rows.filter((r) => r.adds.some((a) => MILKS.includes(a)));
   const hasAdds = rows.filter((r) => r.adds.length);
   const pages = {
+    Drink: { t: 'Drink', d: 'What is your favorite way to drink coffee? Pourover leads the pack, with lattes and regular drip coffee behind it.', data: [] },
     Style: { t: 'Style', d: 'Which flavor style do people reach for? Fruity leads, with chocolatey and full bodied behind it.', data: share(rows.filter((r) => r.style).map((r) => normStyle(r.style)).filter((s) => !['Complex', 'Light'].includes(s))) },
     Roast: { t: 'Roast level', d: 'Not all coffee is roasted the same. When asked about their preferred roast level, nearly half of respondents selected light roast, followed closely by medium roast. Dark roast preferences were considerably less common.', data: share(rows.filter((r) => r.roast).map((r) => roastGroup(r.roast)), ['Light', 'Medium', 'Dark']) },
     Strength: { t: 'Strength', d: 'How strong do people like their coffee? Most land at somewhat strong or medium.', data: share(rows.filter((r) => r.strength).map((r) => r.strength), ['Weak', 'Somewhat light', 'Medium', 'Somewhat strong', 'Very strong']) },
@@ -270,7 +278,10 @@ function renderNotebook(rows) {
     ['Sugar or sweetener', +((hasAdds.filter((r) => r.adds.includes('Sugar')).length / hasAdds.length) * 100).toFixed(1)],
     ['Flavor syrup', +((hasAdds.filter((r) => r.adds.includes('Flavor syrup')).length / hasAdds.length) * 100).toFixed(1)],
   ];
-  // most popular first, so the biggest item starts at the top of the list
+    // drink: everyone who named a favorite counts toward the percentages; "Other" is left off the list
+    const drinks = rows.filter((r) => r.drink);
+    pages.Drink.data = tally(drinks.map((r) => r.drink)).filter(([k]) => k !== 'Other')
+    .map(([k, c]) => [drinkName(k), +((c / drinks.length) * 100).toFixed(1)]);  // most popular first, so the biggest item starts at the top of the list
   Object.values(pages).forEach((p) => p.data.sort((a, b) => b[1] - a[1]));
 
   const tabs = document.getElementById('tabs');
@@ -366,10 +377,10 @@ function orderStats(complete, mine) {
 
 function renderOrder(rows) {
   const complete = rows.filter((r) => r.drink && r.style && r.adds.length)
-    .map((r) => ({ drink: r.drink, style: normStyle(r.style), key: [...r.adds].sort().join('+'), kinds: kindsOf(r.adds) }));
+    .map((r) => ({ drink: drinkName(r.drink), style: normStyle(r.style), key: [...r.adds].sort().join('+'), kinds: kindsOf(r.adds) }));
   const N = complete.length;
   const PARTS = [
-    ['drink', 'Drink', ['Pourover', 'Latte', 'Regular drip coffee', 'Cappuccino', 'Espresso', 'Cortado', 'Americano', 'Iced coffee', 'Mocha', 'Cold brew']],
+    ['drink', 'Drink', ['Pourover', 'Latte', 'Drip coffee', 'Cappuccino', 'Espresso', 'Cortado', 'Americano', 'Iced coffee', 'Mocha', 'Cold brew', 'Blended drink']],
     ['style', 'Style', ['Fruity', 'Chocolatey', 'Full bodied', 'Bright', 'Nutty', 'Sweet', 'Caramelized', 'Juicy', 'Bold', 'Floral']],
     ['adds', 'Additions', ['Nothing', 'Whole milk', 'Oat milk', 'Half & half', 'Almond milk', 'Skim milk', 'Soy milk', 'Creamer', 'Flavored creamer', 'Sugar', 'Flavor syrup']],
   ];
@@ -392,8 +403,8 @@ function renderOrder(rows) {
       const key = col.dataset.part, isOpen = key === open;
       col.classList.toggle('is-open', isOpen);
       col.querySelector('.pick-head').setAttribute('aria-expanded', isOpen);
-      col.querySelector('.pick-current').textContent = key === 'adds' ? [...state.adds].join(', ') : state[key];
-    });
+      col.querySelector('.pick-current').innerHTML = (key === 'adds' ? [...state.adds] : [state[key]])
+      .map((o) => `<span class="cur"><img class="cur-icon" src="images/${slug(o)}.svg" alt="" onerror="this.style.visibility='hidden'"><span>${o}</span></span>`).join('');    });
     form.querySelectorAll('.pick-opts button').forEach((b) => {
       const on = b.dataset.g === 'adds' ? state.adds.has(b.dataset.o) : state[b.dataset.g] === b.dataset.o;
       b.setAttribute('aria-pressed', on);

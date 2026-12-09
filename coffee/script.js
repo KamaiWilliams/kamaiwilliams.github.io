@@ -14,7 +14,7 @@ async function main() {
   try {
     const data = await loadData(DATA_URL);
     status.textContent = '';
-    // slimmed JSON omits empty fields, so restore defaults
+    
     init(data.respondents.map((r) => ({ where: [], adds: [], ...r })), data.total);
   } catch (err) {
     console.error(err);
@@ -36,7 +36,7 @@ function tally(list) {
   list.forEach((v) => m.set(v, (m.get(v) || 0) + 1));
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
-// largest-remainder rounding so N dots always sum to 100
+
 function toHundred(counts) {
   const total = counts.reduce((s, c) => s + c, 0);
   const raw = counts.map((c) => (c / total) * 100);
@@ -46,7 +46,7 @@ function toHundred(counts) {
   return out;
 }
 const normStyle = (s) => (s === 'Caramalized' ? 'Caramelized' : s === 'Full Bodied' ? 'Full bodied' : s);
-// survey drink names -> the names we show (one rule used by the notebook and the order picker)
+
 const drinkName = (d) => (d === 'Regular drip coffee' ? 'Drip coffee' : d.replace(/ \(.*\)$/, ''));
 const roastGroup = (r) => ({ Nordic: 'Light', Blonde: 'Light', Italian: 'Dark', French: 'Dark' }[r] || r);
 const MILKS = ['Whole milk', 'Oat milk', 'Half & half', 'Almond milk', 'Skim milk', 'Soy milk', 'Creamer', 'Flavored creamer'];
@@ -62,34 +62,34 @@ function init(rows, total) {
   renderCups(rows);
   renderNotebook(rows);
   renderOrder(rows);
+  renderFacts(rows); 
   watchDemoHeader();
   animate();
 }
 
-/* sticky header: swap the subtitle to match the page being read */
+
 function watchDemoHeader() {
   const sub = document.getElementById('demoSub');
   const pages = document.querySelectorAll('.demo-group .page[data-sub]');
   if (!sub || !pages.length) return;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) sub.textContent = e.target.dataset.sub; });
-  }, { rootMargin: '-40% 0px -55% 0px' });   // fires when a page crosses the middle of the screen
+  }, { rootMargin: '-40% 0px -55% 0px' }); 
   pages.forEach((p) => io.observe(p));
 }
 
 /* ============ 4. DEMOGRAPHICS ============ */
-// One entry per group, in the order they fill the grid.
-// bg = the colored block behind the group's faces, icon = your SVG (add the files to /img).
+
 const RACE_STYLE = {
     'White':                    { bg: '#d5f2e3',     icons: ['images/white-man.svg', 'images/white-woman.svg'] },
     'Asian / Pacific Islander': { bg: '#e0b0f5',     icons: ['images/asian-man.svg'] },
-    'Hispanic / Latino':        { bg: '#5b4be0',     icons: ['images/hispanic-woman.svg'] },
-    'Black':                    { bg: 'transparent', icons: ['images/black-woman.svg'] },
-    'Other':                    { bg: 'transparent', icons: [],
+    'Hispanic / Latino':        { bg: '#F2A2C3',     icons: ['images/hispanic-woman.svg'] },
+    'Black':                    { bg: 'var(--yellow)', icons: ['images/black-woman.svg'] },
+    'Other':                    { bg: '61FF7Et', icons: [],
       note: 'Includes Native American and Alaska Native respondents, and people who wrote in another answer.' },
   };
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
-// an <img> that swaps itself for a simple circle until your SVG file exists
+
 function faceImg(src, cls) {
   const img = new Image();
   img.src = src; img.alt = ''; img.className = cls;
@@ -135,10 +135,23 @@ function renderRace(rows, total) {
     const li = document.createElement('li');
     if (icons.length) li.appendChild(faceImg(icons[0], 'icon'));
     else li.insertAdjacentHTML('beforeend', '<span class="icon spacer"></span>');
-    const text = document.createElement('div');
-    text.textContent = `${name} ${pctStr(n, answered.length)}`;
-    if (note) { const s = document.createElement('small'); s.textContent = note; text.appendChild(s); }
-    li.appendChild(text);
+    const body = document.createElement('div');
+    body.className = 'legend-body';
+    const row = document.createElement('div');
+    row.className = 'legend-row';
+    row.style.background = RACE_STYLE[name].bg;
+    if (RACE_STYLE[name].fg) row.style.color = RACE_STYLE[name].fg;
+    const nm = document.createElement('span');
+    nm.className = 'legend-name';
+    nm.textContent = name;
+    const pc = document.createElement('span');
+    pc.className = 'legend-pct';
+    pc.textContent = pctStr(n, answered.length);
+    row.appendChild(nm);
+    row.appendChild(pc);
+    body.appendChild(row);
+    if (note) { const s = document.createElement('small'); s.textContent = note; body.appendChild(s); }
+    li.appendChild(body);
     legend.appendChild(li);
   });
 }
@@ -157,7 +170,7 @@ function renderGender(rows) {
   document.getElementById('genderText').textContent = `${fmt(n)} respondents answered the gender question, while ${fmt(rows.length - n)} skipped it. The percentages below use only the ${fmt(n)} valid responses.`;
   const figs = document.getElementById('figs');
   figs.innerHTML = '';
-  // one head per 10%: men in the first row, women in the second
+  
   [['Male', 'images/white-man.svg'], ['Female', 'images/white-woman.svg']].forEach(([label, src]) => {
     const seg = segs.find((s) => s.n === label);
     const row = document.createElement('div');
@@ -191,9 +204,8 @@ function renderWhere(rows) {
     const place = fig.dataset.place;
     const pct = (answered.filter((r) => r.where.includes(place)).length / answered.length) * 100;
     const out = fig.querySelector('.num');
-    const show = (v) => { out.textContent = Math.round(v) + '%'; };
-    show(pct);
-    // count up when the panel scrolls into view
+    const show = (v) => { out.textContent = Math.round(v) + '%'; fig.style.setProperty('--p', v / 100); };    show(pct);
+  
     if (hasGsap && !reduced && typeof ScrollTrigger !== 'undefined') {
       const o = { v: 0 };
       gsap.fromTo(o, { v: 0 }, { v: pct, duration: 1.4, ease: 'power2.out', onUpdate: () => show(o.v),
@@ -231,11 +243,11 @@ const ICON_NAMES = {
     'Roast:Light': 'light-roast',
     'Roast:Medium': 'medium-roast',
     'Roast:Dark': 'dark-roast',
-  }; // two pages have a "Medium", so this one gets its own file
-const BUBBLE_CLUSTER = { x: 70, y: 52 };                        // where the bubbles sit on the diagram (0 to 100)
-const BUBBLES_PER_PERCENT = 7;                                  // 24.1% = 24 bubbles
+  }; 
+const BUBBLE_CLUSTER = { x: 70, y: 52 };                        
+const BUBBLES_PER_PERCENT = 7;                                
 
-// small seeded random generator, so a cluster looks the same every time
+
 function mulberry32(a) {
   return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
@@ -278,10 +290,10 @@ function renderNotebook(rows) {
     ['Sugar or sweetener', +((hasAdds.filter((r) => r.adds.includes('Sugar')).length / hasAdds.length) * 100).toFixed(1)],
     ['Flavor syrup', +((hasAdds.filter((r) => r.adds.includes('Flavor syrup')).length / hasAdds.length) * 100).toFixed(1)],
   ];
-    // drink: everyone who named a favorite counts toward the percentages; "Other" is left off the list
+    
     const drinks = rows.filter((r) => r.drink);
     pages.Drink.data = tally(drinks.map((r) => r.drink)).filter(([k]) => k !== 'Other')
-    .map(([k, c]) => [drinkName(k), +((c / drinks.length) * 100).toFixed(1)]);  // most popular first, so the biggest item starts at the top of the list
+    .map(([k, c]) => [drinkName(k), +((c / drinks.length) * 100).toFixed(1)]); 
   Object.values(pages).forEach((p) => p.data.sort((a, b) => b[1] - a[1]));
 
   const tabs = document.getElementById('tabs');
@@ -296,7 +308,7 @@ function renderNotebook(rows) {
     drawBubbles(label, pct);
     document.getElementById('bubbleNote').textContent = `${label}: ${pct}% of respondents`;
     if (scroll) {
-      lock = performance.now() + 700;   // ignore scroll events while gliding to the item
+      lock = performance.now() + 700;   
       list.scrollTo({ top: items[i].offsetTop, behavior: reduced ? 'auto' : 'smooth' });
     }
   };
@@ -324,7 +336,7 @@ function renderNotebook(rows) {
     if (hasGsap && !reduced) gsap.from(items, { y: 16, opacity: 0, stagger: 0.05, duration: 0.4 });
   };
 
-  // whichever option is lined up at the top of the list becomes the big one
+  
   let ticking = false;
   list.addEventListener('scroll', () => {
     if (ticking || performance.now() < lock) return;
@@ -348,7 +360,7 @@ function renderNotebook(rows) {
     });
     tabs.appendChild(b);
   });
-  show('Style');
+  show('Drink');
 
 }
 
@@ -356,14 +368,14 @@ function renderNotebook(rows) {
 const MIN_MATCH = 2;   // 2 = "shares at least 2 of your 3 choices". Set to 3 to require all three.
 const KIND_TEXT = { black: 'drink it black', milk: 'add milk or creamer', sweet: 'sweeten it', 'milk+sweet': 'add milk and sweetener' };
 
-// "kind" of additions: black, milk/creamer, sweet (sugar or syrup), or a mix
+
 function kindsOf(adds) {
   const k = new Set();
   adds.forEach((a) => k.add(a === 'Nothing' ? 'black' : a === 'Sugar' || a === 'Flavor syrup' ? 'sweet' : 'milk'));
   return [...k].sort().join('+');
 }
 
-// how many people match this order, in a few different ways
+
 function orderStats(complete, mine) {
   const s = { like: 0, drink: 0, style: 0, kind: 0, exact: 0 };
   complete.forEach((r) => {
@@ -414,12 +426,12 @@ function renderOrder(rows) {
     const mine = { drink: state.drink, style: state.style, key: [...adds].sort().join('+'), kinds: kindsOf(adds) };
     const s = orderStats(complete, mine);
 
-    // the receipt
+
     document.getElementById('summary').innerHTML =
-      `<div><dt>Drink</dt><dd>${state.drink}</dd></div><div><dt>Style</dt><dd>${state.style}</dd></div>` +
+      `<div><dd>${state.style}</dd><dd>${state.drink}</dd></div>` +
       `<div><dt class="sr-only">Additions</dt><dd>${adds.map((a) => '+ ' + a).join('<br>')}</dd></div>`;
     document.getElementById('pct').textContent = pct1(s.like);
-    document.getElementById('pctText').textContent = `of people share ${MIN_MATCH === 3 ? 'all 3' : 'at least ' + MIN_MATCH} of your 3 choices (${fmt(s.like)} of ${fmt(N)})`;
+    document.getElementById('pctText').textContent = `of people share ${MIN_MATCH === 3 ? 'all 3' : 'at least ' + MIN_MATCH} of your 3 choices`;
     document.getElementById('breakdown').innerHTML =
       `<li>${pct1(s.drink)} also pick ${state.drink.toLowerCase()}</li>` +
       `<li>${pct1(s.style)} also pick ${state.style.toLowerCase()}</li>` +
@@ -440,7 +452,7 @@ function renderOrder(rows) {
     sync();
     if (hasGsap && !reduced) gsap.fromTo('#pct', { scale: 0.85 }, { scale: 1, duration: 0.35, transformOrigin: 'left center', ease: 'back.out(3)' });
   });
-    // mouse wheel scrolls the options sideways (hands back to the page at either end)
+   
     form.addEventListener('wheel', (e) => {
         const box = e.target.closest('.pick-opts');
         if (!box || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
@@ -452,6 +464,41 @@ function renderOrder(rows) {
   sync();
 }
 
+/* ============ 9. FUN FACTS ============ */
+
+const FACTS = [
+  { field: 'why_drink', test: (v) => v.includes('It tastes good'), say: (p) => `${p} of people drink coffee because it tastes good.` },
+  { field: 'why_drink', test: (v) => v.includes('I need the caffeine'), say: (p) => `${p} say they drink coffee because they need the caffeine.` },
+  { field: 'why_drink', test: (v) => v.includes('I need the ritual'), say: (p) => `${p} drink coffee for the ritual.` },
+  { field: 'why_drink', test: (v) => v.includes('go to the bathroom'), say: (p) => `${p} say coffee makes them go to the bathroom.` },
+  { field: 'brew', test: (v) => v.includes('Pour over'), say: (p) => `${p} brew with a pour over at home.` },
+  { field: 'caffeine', test: (v) => v === 'Full caffeine', say: (p) => `${p} drink full-caffeine coffee. Decaf is rare.` },
+  { field: 'cups', test: (v) => v === '2', say: (p) => `${p} drink exactly two cups a day, the most common answer.` },
+  { field: 'cups', test: (v) => v === 'More than 4', say: (p) => `${p} drink more than four cups a day.` },
+  { field: 'most_willing', test: (v) => v === 'More than $20', say: (p) => `${p} would pay more than $20 for a single cup of coffee.` },
+  { field: 'most_paid', test: (v) => v === '$6-$8', say: (p) => `${p} say the most they have paid for a cup of coffee is $6 to $8.` },
+  { field: 'total_spend', test: (v) => v === '$20-$40', say: (p) => `${p} spend $20 to $40 a month on coffee.` },
+  { field: 'wfh', test: (v) => v === 'I primarily work from home', say: (p) => `${p} primarily work from home.` },
+  { field: 'expertise', test: (v) => Number(v) >= 7, say: (p) => `${p} rate their coffee expertise a 7 out of 10 or higher.` },
+];
+
+function renderFacts(rows) {
+  const slots = document.querySelectorAll('[data-fact]');
+  if (!slots.length) return;
+  const facts = FACTS.map((f) => {
+    const answered = rows.filter((r) => r[f.field] !== undefined && r[f.field] !== null && r[f.field] !== '');
+    const n = answered.filter((r) => f.test(r[f.field])).length;
+    return answered.length ? f.say(pctStr(n, answered.length)) : null;
+  }).filter(Boolean);
+  
+  for (let i = facts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [facts[i], facts[j]] = [facts[j], facts[i]]; }
+  slots.forEach((el, i) => {
+    if (!facts[i]) return;
+    el.textContent = facts[i];
+    el.closest('.fact').classList.add('is-ready');
+  });
+}
+
 /* ============ 8. MOTION (GSAP) ============ */
 function animate() {
   if (!hasGsap || reduced) return;
@@ -460,6 +507,14 @@ function animate() {
   gsap.from('.faces-grid .cell', { scale: 0.6, opacity: 0, duration: 0.3, stagger: { amount: 1.2, from: 'start' }, ease: 'back.out(2)', scrollTrigger: { trigger: '#waffle', start: 'top 85%' } });
   gsap.from('.fig', { y: 30, opacity: 0, stagger: 0.07, duration: 0.5, scrollTrigger: { trigger: '#figs', start: 'top 85%' } });
   gsap.from('.cup-bar', { scaleY: 0, transformOrigin: 'bottom', stagger: 0.1, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: '#cupChart', start: 'top 85%' } });
+   
+    document.querySelectorAll('.fact.is-ready').forEach((s) => {
+      const flip = s.classList.contains('fact--flip');
+      const trigger = { trigger: s, start: 'top 70%' };
+      const img = s.querySelector('.fact-img');
+      if (img) gsap.from(img, { x: flip ? -60 : 60, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: trigger });
+      gsap.from(s.querySelector('.fact-copy'), { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: trigger });
+    });
 }
 
 main();

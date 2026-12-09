@@ -276,12 +276,12 @@ function renderNotebook(rows) {
   const hasMilk = rows.filter((r) => r.adds.some((a) => MILKS.includes(a)));
   const hasAdds = rows.filter((r) => r.adds.length);
   const pages = {
-    Drink: { t: 'Drink', d: 'What is your favorite way to drink coffee? Pourover leads the pack, with lattes and regular drip coffee behind it.', data: [] },
-    Style: { t: 'Style', d: 'Which flavor style do people reach for? Fruity leads, with chocolatey and full bodied behind it.', data: share(rows.filter((r) => r.style).map((r) => normStyle(r.style)).filter((s) => !['Complex', 'Light'].includes(s))) },
-    Roast: { t: 'Roast level', d: 'Not all coffee is roasted the same. When asked about their preferred roast level, nearly half of respondents selected light roast, followed closely by medium roast. Dark roast preferences were considerably less common.', data: share(rows.filter((r) => r.roast).map((r) => roastGroup(r.roast)), ['Light', 'Medium', 'Dark']) },
-    Strength: { t: 'Strength', d: 'How strong do people like their coffee? Most land at somewhat strong or medium.', data: share(rows.filter((r) => r.strength).map((r) => r.strength), ['Weak', 'Somewhat light', 'Medium', 'Somewhat strong', 'Very strong']) },
-    Milk: { t: 'Milk', d: `Among the ${fmt(hasMilk.length)} respondents who add milk, a dairy alternative or creamer, which one is it?`, data: [] },
-    Sweetener: { t: 'Sweetener', d: 'Sugar, syrup or nothing sweet at all?', data: [] },
+    Drink: { t: 'Drink', data: [] },
+    Style: { t: 'Style', data: share(rows.filter((r) => r.style).map((r) => normStyle(r.style)).filter((s) => !['Complex', 'Light'].includes(s))) },
+    Roast: { t: 'Roast level', data: share(rows.filter((r) => r.roast).map((r) => roastGroup(r.roast)), ['Light', 'Medium', 'Dark']) },
+    Strength: { t: 'Strength', data: share(rows.filter((r) => r.strength).map((r) => r.strength), ['Weak', 'Somewhat light', 'Medium', 'Somewhat strong', 'Very strong']) },
+    Milk: { t: 'Milk', data: [] },
+    Sweetener: { t: 'Sweetener', data: [] },
   };
   // milk: count respondents per milk type
   pages.Milk.data = MILKS.map((m) => [m, +((hasMilk.filter((r) => r.adds.includes(m)).length / hasMilk.length) * 100).toFixed(1)]).sort((a, b) => b[1] - a[1]);
